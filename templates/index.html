@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attrition Prediction App</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f7fb; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        h1 { margin-bottom: 8px; }
+        p { color: #444; }
+        form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        label { font-size: 14px; display: block; margin-bottom: 4px; }
+        input, select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 8px; }
+        .full { grid-column: 1 / -1; }
+        button { padding: 10px 16px; border: none; background: #2563eb; color: white; border-radius: 8px; cursor: pointer; }
+        .result { margin-top: 20px; padding: 16px; background: #eef6ff; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Employee Attrition Prediction</h1>
+        <p>Enter employee details to estimate attrition risk.</p>
+
+        <form method="POST" action="/predict">
+            <div><label>Age</label><input type="number" name="Age" value="35" required></div>
+            <div><label>Monthly Income</label><input type="number" name="MonthlyIncome" value="4000" required></div>
+            <div><label>Distance From Home</label><input type="number" name="DistanceFromHome" value="10" required></div>
+            <div><label>Total Working Years</label><input type="number" name="TotalWorkingYears" value="8" required></div>
+            <div><label>Years At Company</label><input type="number" name="YearsAtCompany" value="4" required></div>
+            <div><label>Years In Current Role</label><input type="number" name="YearsInCurrentRole" value="2" required></div>
+            <div><label>Years Since Last Promotion</label><input type="number" name="YearsSinceLastPromotion" value="1" required></div>
+            <div><label>Years With Current Manager</label><input type="number" name="YearsWithCurrManager" value="2" required></div>
+            <div><label>Education</label><input type="number" name="Education" value="3" required></div>
+            <div><label>Environment Satisfaction</label><input type="number" name="EnvironmentSatisfaction" value="2" required></div>
+            <div><label>Job Involvement</label><input type="number" name="JobInvolvement" value="3" required></div>
+            <div><label>Job Level</label><input type="number" name="JobLevel" value="2" required></div>
+            <div><label>Job Satisfaction</label><input type="number" name="JobSatisfaction" value="2" required></div>
+            <div><label>Num Companies Worked</label><input type="number" name="NumCompaniesWorked" value="3" required></div>
+            <div><label>Percent Salary Hike</label><input type="number" name="PercentSalaryHike" value="12" required></div>
+            <div><label>Performance Rating</label><input type="number" name="PerformanceRating" value="3" required></div>
+            <div><label>Relationship Satisfaction</label><input type="number" name="RelationshipSatisfaction" value="2" required></div>
+            <div><label>Stock Option Level</label><input type="number" name="StockOptionLevel" value="0" required></div>
+            <div><label>Training Times Last Year</label><input type="number" name="TrainingTimesLastYear" value="2" required></div>
+            <div><label>Work Life Balance</label><input type="number" name="WorkLifeBalance" value="2" required></div>
+
+            <div><label>Business Travel</label>
+                <select name="BusinessTravel">
+                    <option>Travel_Rarely</option>
+                    <option>Travel_Frequently</option>
+                    <option>Non-Travel</option>
+                </select>
+            </div>
+            <div><label>Department</label>
+                <select name="Department">
+                    <option>Sales</option>
+                    <option>Research & Development</option>
+                    <option>Human Resources</option>
+                </select>
+            </div>
+            <div><label>Education Field</label>
+                <select name="EducationField">
+                    <option>Life Sciences</option>
+                    <option>Medical</option>
+                    <option>Marketing</option>
+                    <option>Technical Degree</option>
+                    <option>Other</option>
+                    <option>Human Resources</option>
+                </select>
+            </div>
+            <div><label>Gender</label>
+                <select name="Gender">
+                    <option>Male</option>
+                    <option>Female</option>
+                </select>
+            </div>
+            <div><label>Job Role</label>
+                <select name="JobRole">
+                    <option>Sales Representative</option>
+                    <option>Sales Executive</option>
+                    <option>Research Scientist</option>
+                    <option>Laboratory Technician</option>
+                    <option>Manufacturing Director</option>
+                    <option>Healthcare Representative</option>
+                    <option>Manager</option>
+                    <option>Research Director</option>
+                    <option>Human Resources</option>
+                </select>
+            </div>
+            <div><label>Marital Status</label>
+                <select name="MaritalStatus">
+                    <option>Single</option>
+                    <option>Married</option>
+                    <option>Divorced</option>
+                </select>
+            </div>
+            <div><label>OverTime</label>
+                <select name="OverTime">
+                    <option>Yes</option>
+                    <option>No</option>
+                </select>
+            </div>
+
+            <div class="full"><button type="submit">Predict Attrition</button></div>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result">
+            <strong>{{ prediction_text }}</strong><br>
+            <span>{{ probability_text }}</span>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
